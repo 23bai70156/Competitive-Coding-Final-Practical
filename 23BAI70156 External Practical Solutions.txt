@@ -1,3 +1,8 @@
+Submitted by : Gaurav Monga
+         UID : 23BAI70156
+     Section : 23AIT_KRG 1 A
+
+
 ## Leetcode 42 (Trapping Rain Water) cpp code:
 
 class Solution {
@@ -42,4 +47,5 @@ public:
         }
         return max(prev, curr);
     }
+
 };
