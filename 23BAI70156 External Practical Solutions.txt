@@ -1,0 +1,45 @@
+## Leetcode 42 (Trapping Rain Water) cpp code:
+
+class Solution {
+public:
+    int trap(vector<int>& height) {
+        int n = height.size();
+        vector<int> left(n);
+        vector<int> right(n);
+        left[0] = height[0];
+        right[n-1] = height[n-1];
+        for(int i = 1;i<n;i++){
+            left[i] = max(left[i-1], height[i]);
+            right[n-i-1] = max(right[n-i],height[n-i-1]);
+        }
+        int total = 0;
+        for(int i = 0;i<n;i++){
+            total += min(left[i],right[i]) - height[i];
+        }
+        return total;
+    }
+};
+
+
+## Leetcode 213 (House Robber II) cpp code:
+
+class Solution {
+public:
+    int rob(vector<int>& nums) {
+        int n = nums.size();
+        if(n==1){
+            return nums[0];
+        }
+        return max(dp(nums, 0, n-2),dp(nums, 1, n-1));
+    }
+    int dp(vector<int>& nums, int start, int end){
+        int prev = 0;
+        int curr = 0;
+        for(int i = start;i<=end;i++){
+            int temp = max(prev, curr);
+            curr = prev + nums[i];
+            prev = temp;
+        }
+        return max(prev, curr);
+    }
+};
